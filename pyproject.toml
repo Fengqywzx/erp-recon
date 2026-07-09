@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "erp-recon"
+version = "2.0.0"
+description = "多平台财务对账引擎 — Alipay/WeChat/Jushuitan reconciliation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "万子轩"}]
+keywords = ["reconciliation", "erp", "alipay", "wechat", "jushuitan"]
+dependencies = [
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+    "numpy>=1.26",
+    "selenium>=4.15",
+    "webdriver-manager>=4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov"]
+web = ["selenium", "webdriver-manager"]
+pdf = ["PyMuPDF", "Pillow"]
+
+[project.scripts]
+erp-recon = "erp_recon.pipeline:main"
+
+[tool.setuptools.packages.find]
+include = ["erp_recon*"]
