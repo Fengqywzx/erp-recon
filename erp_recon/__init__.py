@@ -5,3 +5,4 @@ __author__ = "万子轩"
 
 from .pipeline import ERPReconPipeline
 from .auto_recon import AutoRecon
+from .engine_v2 import ReconEngineV2
