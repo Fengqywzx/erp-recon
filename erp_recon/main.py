@@ -203,10 +203,11 @@ class ERPMaster:
             if df.empty:
                 issues.append(f'❌ {key}: 数据为空')
                 continue
-            for col in df.columns[:3]:
-                nulls = df[col].isna().sum()
-                if nulls > len(df) * 0.5:
-                    issues.append(f'❌ {key}.{col}: 空值率{nulls/len(df)*100:.0f}%')
+            # 只检查订单号列，不检查金额列（金额列空值是正常的）
+            order_col = '线上订单号' if '线上订单号' in df.columns else ('订单' if '订单' in df.columns else df.columns[0])
+            nulls = df[order_col].isna().sum()
+            if nulls > len(df) * 0.5:
+                issues.append(f'❌ {key}.{order_col}: 空值率{nulls/len(df)*100:.0f}%')
         if not issues:
             click.echo('  ✅ 数据质量合格')
         else:
