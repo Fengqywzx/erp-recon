@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "project": "ERP多平台财务对账自动化系统",
+  "data_dir": "data",
+  "db_path": "data/warehouse/recon.db",
+  "log_dir": "data/logs",
+  "report_dir": "data/reports",
+
+  "platforms": {
+    "jushuitan": {
+      "name": "聚水潭ERP",
+      "base_url": "https://www.erp321.com",
+      "login_url": "https://www.erp321.com/login.aspx",
+      "epaas_url": "https://www.erp321.com/epaas",
+      "menus": {
+        "ship_order": { "path": "/shipment/list", "name": "发货单" },
+        "style_code": { "path": "/style/list", "name": "款式编码" },
+        "return_order": { "path": "/return/list", "name": "退货单" }
+      },
+      "account": "17305883962B",
+      "export_wait_timeout": 60000
+    },
+    "alipay": {
+      "name": "支付宝商家中心",
+      "base_url": "https://b.alipay.com",
+      "login_url": "https://b.alipay.com/sign-in.htm",
+      "order_download_url": "https://b.alipay.com/order/tradeDownload.htm",
+      "fee_download_url": "https://b.alipay.com/order/feeDownload.htm"
+    },
+    "wechat": {
+      "name": "微信支付商户平台",
+      "base_url": "https://pay.weixin.qq.com",
+      "login_url": "https://pay.weixin.qq.com/index.php/core/login",
+      "bill_download_url": "https://pay.weixin.qq.com/index.php/core/bill"
+    }
+  },
+
+  "matching": {
+    "order_id_pattern": "(?<!\\d)(\\d{19})(?!\\d)",
+    "match_tolerance": 0.01,
+    "min_match_rate": 0.8
+  },
+
+  "commission": {
+    "max_commission_per_order": 5000,
+    "default_commission_rate": 0.01,
+    "tiered_rates": [
+      { "min_sales": 0, "rate": 0.01 },
+      { "min_sales": 100000, "rate": 0.015 },
+      { "min_sales": 500000, "rate": 0.02 },
+      { "min_sales": 1000000, "rate": 0.025 }
+    ]
+  },
+
+  "verification": {
+    "dual_verify": true,
+    "calibration_checks": 6,
+    "tolerance_yuan": 0.01
+  },
+
+  "report": {
+    "company_name": "企业名称",
+    "template": "default",
+    "sheets": ["对账总览", "支付宝明细", "微信明细", "分销商分佣", "异常告警"],
+    "sheet_colors": {
+      "对账总览": "1A1A2E",
+      "支付宝明细": "1677FF",
+      "微信明细": "07C160",
+      "分销商分佣": "FF6B35",
+      "异常告警": "FF4444"
+    }
+  }
+}
