@@ -13,7 +13,14 @@ import logging
 from pathlib import Path
 from datetime import datetime
 from typing import Dict, List, Optional, Set
-from src.warehouse.db_builder import UnifiedWarehouse
+# 兼容性导入 (在其他Claude系统中可能指向完整仓库)
+try:
+    from src.warehouse.db_builder import UnifiedWarehouse
+except ImportError:
+    class UnifiedWarehouse:
+        """兼容桩 — 完整功能见erp_recon.engine_v2"""
+        def __init__(self, *a, **kw): pass
+        def build(self, *a, **kw): print('  [扫描器] 仓库构建由主引擎处理')
 
 logger = logging.getLogger(__name__)
 

@@ -1,0 +1,8 @@
+# ERP-Recon v3.0 最终版 — 完整依赖
+pandas>=2.0.0
+openpyxl>=3.1.0
+numpy>=1.26.0
+click>=8.0.0
+rich>=13.0.0
+playwright>=1.40.0
+pydantic>=2.0.0
